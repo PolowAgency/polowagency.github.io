@@ -137,9 +137,9 @@ body.menu-open .menu a.big{opacity:1;transform:none}
 /* ---------- rotating clients ---------- */
 .clients{background:var(--bg2);border-radius:0;padding:clamp(70px,10vw,120px) clamp(16px,4vw,40px);overflow:hidden}
 .clients .row{display:flex;align-items:center;justify-content:center;gap:.3em;font-size:clamp(32px,6.4vw,90px);font-weight:600;letter-spacing:-.04em;flex-wrap:wrap;text-align:center}
-.roll{display:inline-block;height:1.15em;overflow:hidden;vertical-align:bottom;position:relative}
+.roll{display:inline-block;height:1.32em;overflow:hidden;vertical-align:bottom;position:relative}
 .roll ul{list-style:none;transition:transform .8s var(--ease)}
-.roll li{height:1.15em;line-height:1.15em;color:var(--or);white-space:nowrap}
+.roll li{height:1.32em;line-height:1.32em;color:var(--or);white-space:nowrap}
 
 /* ---------- flying cards ---------- */
 #designs{height:260vh}
@@ -158,7 +158,7 @@ body.menu-open .menu a.big{opacity:1;transform:none}
 .designs-t .btn{pointer-events:auto;margin-top:26px}
 
 /* ---------- horizontal realisations ---------- */
-#reals{height:320vh}
+#reals{height:460vh}
 .htrack{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;gap:28px;padding:0 clamp(16px,6vw,80px);will-change:transform}
 .htitle{flex:0 0 auto;width:min(80vw,520px);display:flex;flex-direction:column;justify-content:center}
 .htitle h2{font-size:clamp(42px,6.5vw,96px);font-weight:600;letter-spacing:-.045em;line-height:1}
@@ -583,8 +583,13 @@ html.rm .final .k-mz-after{background:none;padding:0;border-radius:0}
 .trust-track{display:flex;width:max-content;animation:trust 32s linear infinite}
 .trust-m:hover .trust-track{animation-play-state:paused}
 .trust ul{display:flex;align-items:center;gap:clamp(36px,5vw,64px);padding:0 clamp(18px,2.5vw,32px);margin:0;list-style:none}
-.trust li{font-size:clamp(20px,2.4vw,30px);font-weight:600;letter-spacing:-.02em;white-space:nowrap;color:var(--tx);opacity:.6}
+.trust li{flex:none}
+.trust li img{display:block;height:calc(var(--h)*.8);width:auto;opacity:.85;transition:opacity .3s}
+.trust li img:hover{opacity:1}
+@media(min-width:900px){.trust li img{height:var(--h)}}
 @keyframes trust{to{transform:translateX(-50%)}}
+@media(min-width:900px){.trust ul{min-width:100vw;justify-content:space-around}}
+html.rm .trust ul{flex-wrap:wrap;justify-content:center;row-gap:28px;min-width:0}
 html.rm .trust-track{animation:none;flex-wrap:wrap;justify-content:center;width:auto}
 html.rm .trust ul[aria-hidden]{display:none}
 
@@ -600,3 +605,6 @@ html.rm .trust ul[aria-hidden]{display:none}
 
 /* mouvement réduit : le haut de page reste lisible sans animation */
 html.rm .fade-up{opacity:1;transform:none;animation:none}
+
+/* ---------- visuel en tête d'une carte .sv ---------- */
+.sv-img{display:block;width:calc(100% + 52px);max-width:none;height:auto;margin:-26px -26px 24px}
