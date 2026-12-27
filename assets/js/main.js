@@ -70,7 +70,7 @@ const manifW=$$('#manifT span'), visW=$$('#visionT span');
 
 /* ================= NOMS QUI DEFILENT ================= */
 const rollUl=$('#rollUl'), rollN=rollUl.children.length; let ri=0;
-if(!RM) setInterval(()=>{ ri=(ri+1)%rollN; rollUl.style.transform=`translateY(${-ri*1.15}em)`; if(ri===rollN-1) snd.pop(); else snd.tick(); },1800);
+if(!RM) setInterval(()=>{ ri=(ri+1)%rollN; rollUl.style.transform=`translateY(${-ri*1.32}em)`; if(ri===rollN-1) snd.pop(); else snd.tick(); },1800);
 
 /* ================= ANIMATIONS AU SCROLL ================= */
 if(!RM){
