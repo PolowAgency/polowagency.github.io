@@ -587,3 +587,16 @@ html.rm .final .k-mz-after{background:none;padding:0;border-radius:0}
 @keyframes trust{to{transform:translateX(-50%)}}
 html.rm .trust-track{animation:none;flex-wrap:wrap;justify-content:center;width:auto}
 html.rm .trust ul[aria-hidden]{display:none}
+
+/* ---------- offres : les deux abonnements en tête ---------- */
+.offers.duo{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1000px;margin-left:auto;margin-right:auto}
+.offers.duo .offer.feat:before{content:none}
+.offers.duo .o-price{padding-top:0}
+@media (max-width:700px){.offers.duo{grid-template-columns:1fr}}
+
+/* ---------- menu : sept entrées, la taille suit aussi la hauteur de l'écran ---------- */
+.menu a.big{font-size:min(clamp(38px,8vw,96px),7.6vh)}
+.menu a.big:nth-child(6){transition-delay:.3s}.menu a.big:nth-child(7){transition-delay:.36s}.menu a.big:nth-child(8){transition-delay:.42s}
+
+/* mouvement réduit : le haut de page reste lisible sans animation */
+html.rm .fade-up{opacity:1;transform:none;animation:none}
