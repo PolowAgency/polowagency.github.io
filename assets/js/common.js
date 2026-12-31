@@ -55,6 +55,24 @@ export function initCommon(){
   /* ---------- langue : on mémorise le choix, sans jamais rediriger ---------- */
   $$('.lang a').forEach(a=>a.addEventListener('click',()=>{ try{ localStorage.setItem('polow-lang',a.getAttribute('lang')); }catch{} }));
 
+  /* ---------- offres sur téléphone : listes longues et blocs secondaires repliés (visibles en entier sans JavaScript) ---------- */
+  $$('.offer').forEach(o=>{
+    const ul=o.querySelector('ul'); if(!ul||ul.children.length<4) return;
+    const b=document.createElement('button'); b.type='button'; b.className='more'; b.textContent=T.more; b.setAttribute('aria-expanded','false');
+    b.addEventListener('click',()=>{ const v=o.classList.toggle('open'); b.textContent=v?T.less:T.more; b.setAttribute('aria-expanded',v); });
+    o.classList.add('cut'); ul.after(b);
+  });
+  $$('.sub-h:not([id])').forEach((h,i)=>{
+    const box=h.nextElementSibling; if(!box) return;
+    const mq=matchMedia('(max-width:700px)'), b=document.createElement('button'), ic=document.createElement('i');
+    box.id=box.id||'fold'+i; box.dataset.fold=''; h.classList.add('fold');
+    b.type='button'; b.className='fold-b'; b.append(...h.childNodes); ic.textContent='+'; ic.setAttribute('aria-hidden','true'); b.append(ic);
+    b.setAttribute('aria-controls',box.id); h.append(b);
+    const sync=()=>{ b.disabled=!mq.matches; b.setAttribute('aria-expanded',!mq.matches||box.classList.contains('open')); };
+    b.addEventListener('click',()=>{ box.classList.toggle('open'); sync(); });
+    mq.addEventListener('change',sync); sync();
+  });
+
   /* ---------- révélations, halo, FAQ ---------- */
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.15});
   $$('.rv, #exp, #steps').forEach(el=>io.observe(el));
