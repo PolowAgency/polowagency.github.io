@@ -89,6 +89,9 @@ body.menu-open .menu a.big{opacity:1;transform:none}
 .vctrl .bar{flex:1;height:4px;border-radius:4px;background:#ffffff40;overflow:hidden;cursor:pointer}
 .vctrl .bar i{display:block;height:100%;width:0;background:var(--or)}
 .vctrl button{width:34px;height:34px;border-radius:50%;background:#00000055;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.vctrl #vmute{width:auto;min-width:34px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;border-radius:99px}
+.vson{font-size:12px;font-weight:600;color:#fff;white-space:nowrap}
+.vson[hidden]{display:none}
 
 /* ---------- lines -> pixel ---------- */
 #pixel{height:260vh}
