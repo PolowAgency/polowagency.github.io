@@ -40,7 +40,11 @@ vid.addEventListener('timeupdate',()=>{
 const setPlayIco=()=>$('#vplayIco').setAttribute('d',vid.paused?'M2 1l9 5-9 5z':'M2 1h3v10H2zM7 1h3v10H7z');
 $('#vplay').addEventListener('click',()=>{ vid.paused?vid.play().catch(()=>{}):vid.pause(); });
 vid.addEventListener('play',setPlayIco); vid.addEventListener('pause',setPlayIco);
-$('#vmute').addEventListener('click',()=>{ vid.muted=!vid.muted; $('#vmuteX').style.display=vid.muted?'':'none'; $('#vmute').setAttribute('aria-label',vid.muted?T.vmuteOn:T.vmuteOff); });
+/* premier appui sur le son : le film repart du début, pour entendre la voix en entier */
+let sonEntendu=false;
+$('#vmute').addEventListener('click',()=>{ vid.muted=!vid.muted;
+  if(!vid.muted&&!sonEntendu){ sonEntendu=true; const s=$('.vson'); if(s) s.hidden=true; vid.currentTime=0; vid.play().catch(()=>{}); }
+  $('#vmuteX').style.display=vid.muted?'':'none'; $('#vmute').setAttribute('aria-label',vid.muted?T.vmuteOn:T.vmuteOff); });
 const seek=x=>{ const r=vbar.getBoundingClientRect(); if(vid.duration) vid.currentTime=clamp((x-r.left)/r.width)*vid.duration; };
 vbar.addEventListener('click',e=>seek(e.clientX));
 vbar.addEventListener('keydown',e=>{ if(!vid.duration) return;
