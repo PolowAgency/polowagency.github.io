@@ -74,7 +74,7 @@ body.menu-open .menu a.big{opacity:1;transform:none}
 /* ---------- video ---------- */
 #video{height:230vh}
 .vcard{position:relative;width:min(92vw,1400px,calc(86svh * 16 / 9));aspect-ratio:16/9;border-radius:40px;overflow:hidden;background:#111;transform-origin:center;will-change:transform}
-.vcard video{width:100%;height:100%;object-fit:contain;background:#fff}
+.vcard video{width:100%;height:100%;object-fit:contain;background:#0a0a0a}
 .vfallback{position:absolute;inset:0;display:none;background:radial-gradient(120% 120% at 0% 0%,var(--or) 0,#ff8a3d 25%,#2a1206 60%,#0a0a0a 100%)}
 .vcard.novideo .vfallback{display:block}
 .vcard.novideo video{display:none}
