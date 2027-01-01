@@ -1,5 +1,4 @@
 import {clamp,lerp,ease,easeIO,useScrollProgress as prog,onFrame} from './scroll.js';
-import {snd} from './sound.js';
 import {T} from './i18n.js';
 import {$,$$,RM,initCommon} from './common.js';
 import {introShutters} from './mix/intro-shutters.js';
@@ -20,7 +19,7 @@ else (async()=>{
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   let wi=0; await sleep(900);
   while(true){ const w=words[wi%words.length];
-    for(let i=1;i<=w.length;i++){ typed.textContent=w.slice(0,i)+'\u2060'; if(w[i-1]!==' ') snd.tick(); await sleep(55+Math.random()*60); }
+    for(let i=1;i<=w.length;i++){ typed.textContent=w.slice(0,i)+'\u2060'; await sleep(55+Math.random()*60); }
     await sleep(2200);
     for(let i=w.length;i>=0;i--){ typed.textContent=w.slice(0,i)+'\u2060'; await sleep(26); }
     await sleep(350); wi++; }
@@ -62,11 +61,6 @@ $$('.rvid').forEach(v=>{
   if(!RM) rvio.observe(v);
 });
 
-if(!RM){
-  const wio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) snd.whoosh(.8); }),{threshold:.05});
-  $$('#designs,#reals').forEach(el=>wio.observe(el));
-}
-
 /* ================= TEXTES DECOUPES ================= */
 const manifT=$('#manifT'); let orMode=false;
 manifT.innerHTML=manifT.textContent.split(' ').map(w=>{ let cls=''; if(w.startsWith('*')){orMode=true;w=w.slice(1)} if(orMode)cls='or'; if(w.endsWith('*')){w=w.slice(0,-1);orMode=false} return `<span class="${cls}">${w}</span>`; }).join(' ');
@@ -74,7 +68,7 @@ const manifW=$$('#manifT span');
 
 /* ================= NOMS QUI DEFILENT ================= */
 const rollUl=$('#rollUl'), rollN=rollUl.children.length; let ri=0;
-if(!RM) setInterval(()=>{ ri=(ri+1)%rollN; rollUl.style.transform=`translateY(${-ri*1.32}em)`; if(ri===rollN-1) snd.pop(); else snd.tick(); },1800);
+if(!RM) setInterval(()=>{ ri=(ri+1)%rollN; rollUl.style.transform=`translateY(${-ri*1.32}em)`; },1800);
 
 /* ================= ANIMATIONS AU SCROLL ================= */
 if(!RM){
