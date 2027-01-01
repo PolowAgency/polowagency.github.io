@@ -1,5 +1,4 @@
 import {lerp,reducedMotion,onFrame} from './scroll.js';
-import {snd,toggleSound,onSoundChange,armFirstGesture} from './sound.js';
 import {T} from './i18n.js';
 import {initMix} from './mix/index.js';
 
@@ -11,26 +10,12 @@ if(RM) document.documentElement.classList.add('rm');
 export const track=name=>window.va?.('event',{name,data:{page:location.pathname}});
 
 export function initCommon(){
-  /* ---------- son ---------- */
-  const sndBtn=$('#snd'), sndTxt=$('#sndTxt'), ear=$('#ear'), earTap=$('#earTap');
-  onSoundChange(v=>{
-    sndBtn.classList.toggle('on',v); sndTxt.textContent=v?T.soundOn:T.soundOff;
-    if(ear){ ear.setAttribute('aria-pressed',v); earTap.textContent=v?T.earDone:T.earTap; }
-  });
-  sndBtn.addEventListener('click',toggleSound);
-  if(ear){
-    ear.addEventListener('click',toggleSound);
-    ear.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleSound(); } });
-  }
-  armFirstGesture();
-
   /* ---------- curseur ---------- */
   const cur=$('#cur'); let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
   addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
   $$('[data-hover], a, button, label.chip, label.pref').forEach(el=>{
-    el.addEventListener('mouseenter',()=>{snd.blip(); cur.classList.add('big')});
+    el.addEventListener('mouseenter',()=>cur.classList.add('big'));
     el.addEventListener('mouseleave',()=>cur.classList.remove('big'));
-    el.addEventListener('click',()=>snd.pop());
   });
 
   /* ---------- menu ---------- */
@@ -38,7 +23,6 @@ export function initCommon(){
   const setMenu=open=>{
     document.body.classList.toggle('menu-open',open);
     burger.setAttribute('aria-expanded',open); burger.setAttribute('aria-label',open?T.menuClose:T.menuOpen);
-    if(open) snd.whoosh(.6);
   };
   burger.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
   $$('.menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
