@@ -64,13 +64,13 @@ $$('.rvid').forEach(v=>{
 
 if(!RM){
   const wio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) snd.whoosh(.8); }),{threshold:.05});
-  $$('#pixel,#vision,#designs,#reals').forEach(el=>wio.observe(el));
+  $$('#designs,#reals').forEach(el=>wio.observe(el));
 }
 
 /* ================= TEXTES DECOUPES ================= */
 const manifT=$('#manifT'); let orMode=false;
 manifT.innerHTML=manifT.textContent.split(' ').map(w=>{ let cls=''; if(w.startsWith('*')){orMode=true;w=w.slice(1)} if(orMode)cls='or'; if(w.endsWith('*')){w=w.slice(0,-1);orMode=false} return `<span class="${cls}">${w}</span>`; }).join(' ');
-const manifW=$$('#manifT span'), visW=$$('#visionT span');
+const manifW=$$('#manifT span');
 
 /* ================= NOMS QUI DEFILENT ================= */
 const rollUl=$('#rollUl'), rollN=rollUl.children.length; let ri=0;
@@ -78,11 +78,10 @@ if(!RM) setInterval(()=>{ ri=(ri+1)%rollN; rollUl.style.transform=`translateY(${
 
 /* ================= ANIMATIONS AU SCROLL ================= */
 if(!RM){
-  const secV=$('#video'), secP=$('#pixel'), secC=$('#vision'), secM=$('#manif'), secD=$('#designs'), secR=$('#reals');
-  const lines=$$('#lines i'), pdot=$('#pdot'), ptitle=$('#ptitle'), pgrid=$('#pgrid'), ring=$('#ring');
+  const secV=$('#video'), secM=$('#manif'), secD=$('#designs'), secR=$('#reals');
   const cards=$$('.fcard').map(el=>({el,x:+el.dataset.x,y:+el.dataset.y,r:+el.dataset.r,d:+el.dataset.d}));
   const designsT=$('#designsT'), htrack=$('#htrack');
-  let pmx=0,pmy=0,lastPixelStage=0,trackMax=0,mx=innerWidth/2,my=innerHeight/2;
+  let pmx=0,pmy=0,trackMax=0,mx=innerWidth/2,my=innerHeight/2;
   addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
   const measure=()=>{ trackMax=Math.max(htrack.scrollWidth-innerWidth,0); };
   measure(); addEventListener('resize',measure); addEventListener('load',measure);
@@ -92,27 +91,15 @@ if(!RM){
   onFrame(()=>{
     pmx=lerp(pmx,(mx/innerWidth-.5),.06); pmy=lerp(pmy,(my/innerHeight-.5),.06);
 
-    if(near(secV)){ const p=prog(secV), e=ease(clamp(p*2.2)); vcard.style.transform=`scale(${lerp(.78,1,e)}) translateY(${lerp(80,0,e)}px)`; vcard.style.borderRadius=lerp(48,24,e)+'px'; }
-
-    if(near(secP)){ const p=prog(secP), a=clamp(p/.45), b=clamp((p-.4)/.3), c=clamp((p-.55)/.4);
-      const base=Math.min(innerWidth*.8,900);
-      lines.forEach((l,i)=>{ const w=base*(1-i*.15)*(1-easeIO(a)); l.style.width=Math.max(w,0)+'px'; l.style.opacity=1-a*.6; l.style.transform=`translateY(${a*(innerHeight*.33-i*36)}px)`; });
-      pdot.style.opacity=(a>.95&&b<1)?1:0; pdot.style.transform=`scale(${1+b*3}) rotate(${b*90}deg)`;
-      ptitle.style.opacity=c; ptitle.style.transform=`scale(${lerp(.6,1,ease(c))})`; ptitle.style.filter=`blur(${(1-c)*14}px)`;
-      pgrid.style.opacity=c*.9;
-      const stage=c>.5?2:a>.95?1:0; if(stage!==lastPixelStage){ if(stage>lastPixelStage) snd.pop(); lastPixelStage=stage; } }
-
-    if(near(secC)){ secC.classList.add('armed'); const p=prog(secC), a=ease(clamp(p/.5)), b=clamp((p-.5)/.5);
-      ring.style.transform=`translate(${lerp(-38,0,a)}vw,${Math.sin(p*Math.PI)*-6}vh) scale(${lerp(1,1.6,a)+easeIO(b)*5})`;
-      ring.style.opacity=1-b*.85; ring.style.background=`rgba(255,106,26,${b*.12})`;
-      const n=Math.floor(clamp(p/.75)*visW.length+.001); visW.forEach((w,i)=>w.classList.toggle('on',i<n)); }
+    if(innerWidth<821) vcard.style.transform=vcard.style.borderRadius='';
+    else if(near(secV)){ const p=prog(secV), e=ease(clamp(p*2.2)); vcard.style.transform=`scale(${lerp(.78,1,e)}) translateY(${lerp(80,0,e)}px)`; vcard.style.borderRadius=lerp(48,24,e)+'px'; }
 
     if(near(secM)){ secM.classList.add('armed'); const p=prog(secM), n=Math.floor(clamp(p/.85)*manifW.length); manifW.forEach((w,i)=>w.classList.toggle('on',i<n)); }
 
-    if(near(secD)){ const p=prog(secD), e=ease(clamp(p/.6)), out=clamp((p-.8)/.2), mob=innerWidth<820?.75:1;
+    if(near(secD)){ const e=ease(clamp((innerHeight*.75-secD.getBoundingClientRect().top)/innerHeight)), mob=innerWidth<820?.75:1;
       cards.forEach(c=>{ const sx=c.x*2.4, sy=c.y*2.6, x=lerp(sx,c.x*mob,e)+pmx*c.d*-30, yv=lerp(sy,c.y,e)+pmy*c.d*-30, r=lerp(c.r*3,c.r,e)+pmx*c.d*6;
-        c.el.style.transform=`translate(-50%,-50%) translate(${x}vw,${yv}vh) rotate(${r}deg) scale(${lerp(1.3,1,e)*(1-out*.2)})`; c.el.style.opacity=clamp(e*1.5)*(1-out); });
-      designsT.style.transform=`scale(${lerp(.7,1,e)})`; designsT.style.opacity=clamp(e*1.4)*(1-out); }
+        c.el.style.transform=`translate(-50%,-50%) translate(${x}vw,${yv}vh) rotate(${r}deg) scale(${lerp(1.3,1,e)})`; c.el.style.opacity=clamp(e*1.5); });
+      designsT.style.transform=`scale(${lerp(.7,1,e)})`; designsT.style.opacity=clamp(e*1.4); }
 
     if(near(secR)){ const p=prog(secR); htrack.style.transform=`translateY(-50%) translateX(${-trackMax*easeIO(p)}px)`; }
   });
