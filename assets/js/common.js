@@ -8,6 +8,8 @@ export {$,$$};
 export const RM=reducedMotion();
 if(RM) document.documentElement.classList.add('rm');
 
+export const track=name=>window.va?.('event',{name,data:{page:location.pathname}});
+
 export function initCommon(){
   /* ---------- son ---------- */
   const sndBtn=$('#snd'), sndTxt=$('#sndTxt'), ear=$('#ear'), earTap=$('#earTap');
@@ -51,6 +53,13 @@ export function initCommon(){
   };
   head(); addEventListener('scroll',head,{passive:true});
   if(!RM) onFrame(()=>{ cx=lerp(cx,mx,.2); cy=lerp(cy,my,.2); cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`; });
+
+  /* ---------- mesure sans cookie : clics de contact (Vercel Web Analytics) ---------- */
+  document.addEventListener('click',e=>{
+    const a=e.target.closest?.('a[href]'); if(!a) return;
+    const h=a.href, name=h.includes('calendly.com')?'Rendez-vous':/wa\.me|whatsapp/.test(h)?'WhatsApp':h.startsWith('tel:')?'Téléphone':h.startsWith('mailto:')?'E-mail':'';
+    if(name) track(name);
+  });
 
   /* ---------- langue : on mémorise le choix, sans jamais rediriger ---------- */
   $$('.lang a').forEach(a=>a.addEventListener('click',()=>{ try{ localStorage.setItem('polow-lang',a.getAttribute('lang')); }catch{} }));

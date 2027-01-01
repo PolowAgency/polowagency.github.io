@@ -601,6 +601,8 @@ html.rm .trust ul[aria-hidden]{display:none}
 .offers.duo .offer.feat:before{content:none}
 .offers.duo .o-price{padding-top:0}
 @media (max-width:700px){.offers.duo{grid-template-columns:1fr}}
+.offers.abo .o-price{padding-top:0}
+@media (min-width:701px) and (max-width:1199px){.offers.abo .offer:last-child{grid-column:auto}.offers.abo .offer:first-child{grid-column:1/-1}}
 
 /* ---------- menu : sept entrées, la taille suit aussi la hauteur de l'écran ---------- */
 .menu a.big{font-size:min(clamp(38px,8vw,96px),7.6vh)}
