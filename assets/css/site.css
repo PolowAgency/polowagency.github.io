@@ -651,16 +651,6 @@ html.rm .fade-up{opacity:1;transform:none;animation:none}
 .svc-sec.light{border-top:0}
 .light .tl .n{color:#b8420a;border-color:#0a0a0a2a}
 
-#services .svc{display:block;border-bottom:1px solid var(--line)}
-#services .sv{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:20px clamp(24px,4vw,64px);align-items:start;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:38px 0;overflow:visible}
-#services .sv:before{content:none}
-#services .sv h3{display:block;font-size:clamp(26px,2.9vw,40px);letter-spacing:-.035em;line-height:1.1}
-#services .sv h3:before{content:none}
-#services .sv p{margin:4px 0 0;font-size:16px}
-#services .sv li{border:0;padding:4px 0;font-size:16px}
-#services .sv li:after{content:none}
-#services .sv li:hover{color:inherit;padding-left:0}
-#services .sv li a{font-weight:600;text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px;text-underline-offset:5px}
 
 #process{background:var(--or);color:#0a0a0a}
 #process .h2 .or{color:#fff}
@@ -727,10 +717,7 @@ html:not(.rm) .final .cta.who{max-width:1120px;margin:0 auto}
   [data-fold]:not(.open){display:none}
   .eng[data-fold]{gap:0}
   .eng[data-fold] .eng-i{background:none;border:0;border-radius:0;padding:14px 0}
-  #services .svc,.steps,.about{margin-top:40px}
-  #services .sv{grid-template-columns:1fr;gap:12px;padding:26px 0}
-  #services .sv li:not(:has(a)){display:none}
-  #services .sv ul:not(:has(a)){display:none}
+  .steps,.about{margin-top:40px}
   .st{min-height:0;padding:24px}
   .st .ill{flex:none;height:230px}
   .pcard,.about .pcard{min-height:590px;padding:26px}
@@ -738,3 +725,47 @@ html:not(.rm) .final .cta.who{max-width:1120px;margin:0 auto}
 }
 /* bouton son : icône seule sur téléphone, pour ne pas couvrir les visuels */
 @media (max-width:820px){.snd{padding:13px}#sndTxt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+
+/* ---------- accueil : les quatre métiers en images ---------- */
+.sxs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:60px}
+.sx{position:relative;display:flex;flex-direction:column;height:600px;border-radius:var(--r);overflow:hidden;background:#121110;color:#fff}
+.sx-t{padding:38px 38px 0;position:relative;z-index:1}
+.sx h3{font-size:clamp(25px,2.5vw,36px);font-weight:600;letter-spacing:-.035em;line-height:1.1}
+.sx-t p{margin:12px 0 16px;max-width:430px;font-size:16px;line-height:1.55;color:#ffffffb8}
+.sx-l{display:inline-block;font-size:16px;font-weight:600;color:#fff;text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px;text-underline-offset:6px}
+.sx-l:after{content:"";position:absolute;inset:0 0 -500px}
+.sx-v{flex:1;min-height:0;margin-top:30px;position:relative}
+.sx-v img{position:absolute;display:block;height:auto;transition:transform .8s var(--ease)}
+.sx:hover .sx-v img{transform:translateY(-10px)}
+.s1{background:linear-gradient(160deg,#ff7d33,#f2560a);color:#0a0a0a}
+.s1 p{color:#0a0a0ad9}
+.s1 .sx-l{color:#0a0a0a;text-decoration-color:#0a0a0a}
+.s1 img{width:min(300px,68%);left:50%;margin-left:calc(min(300px,68%)/-2);top:0}
+.s2{background:#fff;color:#0a0a0a}
+.s2 p{color:#5b5753}
+.s2 .sx-l{color:#0a0a0a}
+.s3 img{left:38px;top:0;width:max(100%,720px);border-radius:14px 0 0;box-shadow:0 0 0 1px #ffffff1f}
+.s4{background:linear-gradient(170deg,#3a1a0a,#160c07)}
+.s4 img{left:8%;top:-6px;width:max(100%,560px)}
+.mois{margin:0 38px;color:#0a0a0a}
+.mois p{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;color:#0a0a0a;font-weight:600}
+.mois em{font-style:normal;font-weight:500;font-size:13px;color:#5b5753;border:1px solid #0a0a0a2e;border-radius:99px;padding:3px 11px}
+.mois div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.mois i{font-style:normal;font-size:13px;color:#5b5753;text-align:center}
+.mois b{height:64px;border-radius:12px;background:#f3f0ec;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;letter-spacing:-.02em}
+.mois .a{background:var(--or)}
+.mois .b{background:#ffd9c2}
+.mois .c{background:#0a0a0a;color:#fff}
+@media (max-width:820px){
+  .sxs{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:36px}
+  .sx{height:500px}.s2,.s3,.s4{height:auto}
+  .sx-t{padding:28px 24px 0}
+  .sx-v{margin-top:24px}
+  .s3 .sx-v{flex:none;height:220px}.s4 .sx-v{flex:none;height:250px}
+  .s3 img{left:24px;width:440px}.s4 img{left:4%;width:400px}
+  .mois{margin:0 24px 26px}.mois div{gap:6px}.mois b{height:42px;border-radius:10px;font-size:12px}
+}
+@media (max-width:820px){.mois .c{font-size:10px}}
+@media (max-width:360px){.mois b{font-size:10.5px}.mois .c{font-size:8.5px}}
+/* bouton son : s'efface en descendant sur téléphone, comme l'en-tête */
+@media (max-width:820px){.snd{transition:opacity .3s,transform .3s}#hd.hide~.snd{opacity:0;transform:translateY(20px);pointer-events:none}}
