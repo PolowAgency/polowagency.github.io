@@ -299,7 +299,7 @@ html.rm .cur{display:none}
 html{scroll-behavior:smooth}
 html.rm{scroll-behavior:auto}
 .hd{transition:transform .5s var(--ease),background .4s,padding .4s var(--ease)}
-.hd.solid{background:rgba(10,10,10,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding-top:14px;padding-bottom:14px;box-shadow:0 1px 0 #ffffff0d}
+.hd.solid{background:rgba(10,10,10,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding-top:14px;padding-bottom:14px;box-shadow:0 1px 0 #ffffff0d}
 body.menu-open .hd{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
 .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .cta .btn.ghost{background:#0a0a0a22;border-color:#ffffff55;color:#fff}
@@ -712,7 +712,7 @@ html:not(.rm) .final .cta.who{max-width:1120px;margin:0 auto}
 .s2{background:#fff;color:#0a0a0a}
 .s2 p{color:#5b5753}
 .s2 .sx-l{color:#0a0a0a}
-.s3 img{left:38px;top:0;width:max(100%,720px);min-height:100%;object-fit:cover;object-position:left top;border-radius:14px 0 0;box-shadow:0 0 0 1px #ffffff1f}
+.s3 img{left:38px;bottom:0;width:calc(100% - 76px);border-radius:14px 14px 0 0;box-shadow:0 0 0 1px #ffffff1f}
 .s4{background:linear-gradient(170deg,#3a1a0a,#160c07)}
 .s4 img{left:8%;top:-6px;width:max(100%,560px)}
 .mois{margin:0 38px;color:#0a0a0a}
@@ -729,8 +729,8 @@ html:not(.rm) .final .cta.who{max-width:1120px;margin:0 auto}
   .sx{height:500px}.s2,.s3,.s4{height:auto}
   .sx-t{padding:28px 24px 0}
   .sx-v{margin-top:24px}
-  .s3 .sx-v{flex:none;height:220px}.s4 .sx-v{flex:none;height:250px}
-  .s3 img{left:24px;width:440px}.s4 img{left:4%;width:400px}
+  .s3 .sx-v{flex:none}.s3 img{position:static!important;margin:0 24px;width:calc(100% - 48px)!important}.s4 .sx-v{flex:none;height:250px}
+  .s4 img{left:4%;width:400px}
   .mois{margin:0 24px 26px}.mois div{gap:6px}.mois b{height:42px;border-radius:10px;font-size:12px}
 }
 @media (max-width:820px){.mois .c{font-size:10px}}
@@ -757,3 +757,4 @@ html:not(.rm) .final .cta.who{max-width:1120px;margin:0 auto}
 .light .h2 .or,.light .h2l .or{color:#e04e00}
 /* ---------- bouton son compact sur ordinateur : il ne couvre plus les liens ---------- */
 @media (min-width:821px){.snd{padding:13px;gap:0}.snd #sndTxt{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .4s var(--ease),margin .4s var(--ease)}.snd:hover #sndTxt,.snd:focus-visible #sndTxt{max-width:140px;margin-left:10px}}
+@media (min-width:821px){.s3,.s4{height:540px}}
