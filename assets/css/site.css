@@ -601,8 +601,11 @@ html.rm .trust ul[aria-hidden]{display:none}
 .offers.duo .offer.feat:before{content:none}
 .offers.duo .o-price{padding-top:0}
 @media (max-width:700px){.offers.duo{grid-template-columns:1fr}}
+/* abonnements : les deux duos en haut, les offres seules en dessous */
+.offers.abo{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1000px;margin-left:auto;margin-right:auto}
 .offers.abo .o-price{padding-top:0}
-@media (min-width:701px) and (max-width:1199px){.offers.abo .offer:last-child{grid-column:auto}.offers.abo .offer:first-child{grid-column:1/-1}}
+@media (min-width:1200px){.offers.abo .o-top{min-height:0}}
+@media (max-width:700px){.offers.abo{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- menu : sept entrées, la taille suit aussi la hauteur de l'écran ---------- */
 .menu a.big{font-size:min(clamp(38px,8vw,96px),7.6vh)}
