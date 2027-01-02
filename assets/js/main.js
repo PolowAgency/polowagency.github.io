@@ -14,7 +14,8 @@ maskZoom($('#final'),{text:'POLOW',focal:2});
 /* ================= HERO : titre tapé ================= */
 const words=T.words;
 const typed=$('#typed');
-if(RM) typed.textContent=words[0];
+if(!typed){ /* titre fixe */ }
+else if(RM) typed.textContent=words[0];
 else (async()=>{
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   let wi=0; await sleep(900);
@@ -63,12 +64,12 @@ $$('.rvid').forEach(v=>{
 
 /* ================= TEXTES DECOUPES ================= */
 const manifT=$('#manifT'); let orMode=false;
-manifT.innerHTML=manifT.textContent.split(' ').map(w=>{ let cls=''; if(w.startsWith('*')){orMode=true;w=w.slice(1)} if(orMode)cls='or'; if(w.endsWith('*')){w=w.slice(0,-1);orMode=false} return `<span class="${cls}">${w}</span>`; }).join(' ');
+if(manifT) manifT.innerHTML=manifT.textContent.split(' ').map(w=>{ let cls=''; if(w.startsWith('*')){orMode=true;w=w.slice(1)} if(orMode)cls='or'; if(w.endsWith('*')){w=w.slice(0,-1);orMode=false} return `<span class="${cls}">${w}</span>`; }).join(' ');
 const manifW=$$('#manifT span');
 
 /* ================= NOMS QUI DEFILENT ================= */
-const rollUl=$('#rollUl'), rollN=rollUl.children.length; let ri=0;
-if(!RM) setInterval(()=>{ ri=(ri+1)%rollN; rollUl.style.transform=`translateY(${-ri*1.32}em)`; },1800);
+const rollUl=$('#rollUl'), rollN=rollUl?.children.length; let ri=0;
+if(!RM&&rollUl) setInterval(()=>{ ri=(ri+1)%rollN; rollUl.style.transform=`translateY(${-ri*1.32}em)`; },1800);
 
 /* ================= ANIMATIONS AU SCROLL ================= */
 if(!RM){
@@ -80,7 +81,7 @@ if(!RM){
   const measure=()=>{ trackMax=Math.max(htrack.scrollWidth-innerWidth,0); };
   measure(); addEventListener('resize',measure); addEventListener('load',measure);
   /* une section n'est calculée que lorsqu'elle est proche de l'écran */
-  const near=el=>{ const r=el.getBoundingClientRect(); return r.bottom>-200&&r.top<innerHeight+200; };
+  const near=el=>{ if(!el) return false; const r=el.getBoundingClientRect(); return r.bottom>-200&&r.top<innerHeight+200; };
 
   onFrame(()=>{
     pmx=lerp(pmx,(mx/innerWidth-.5),.06); pmy=lerp(pmy,(my/innerHeight-.5),.06);
